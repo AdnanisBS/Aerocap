@@ -634,7 +634,7 @@
         <div class="nav-container">
             <div class="logo-container" onclick="document.getElementById('logoInput').click()">
                 <div class="logo">EC</div>
-                <div class="logo-text">EcoCollect</div>
+                <div class="logo-text"></div>
                 <input type="file" id="logoInput" accept="image/*" style="display: none;">
             </div>
             <ul class="nav-links">
@@ -698,8 +698,8 @@
                 <div class="aqi-display" id="aqiDisplay">
                     <div class="aqi-card">
                         <div class="aqi-label">Current AQI</div>
-                        <div class="aqi-value" id="currentAQI">Loading...</div>
-                        <span class="aqi-status" id="aqiStatus">Loading...</span>
+                        <div class="aqi-value" id="currentAQI">48 AQI</div>
+                        <span class="aqi-status" id="aqiStatus">Hyderabad</span>
                     </div>
                     <div class="aqi-card">
                         <div class="aqi-label">Location</div>
@@ -708,7 +708,7 @@
                     </div>
                     <div class="aqi-card">
                         <div class="aqi-label">Last Updated</div>
-                        <div class="aqi-value" style="font-size: 1.25rem;" id="lastUpdated">--</div>
+                        <div class="aqi-value" style="font-size: 1.25rem;" id="lastUpdated">1 minute ago.</div>
                         <span style="color: var(--gray-600);">Live data</span>
                     </div>
                 </div>
@@ -842,8 +842,8 @@
 
     <script>
         // Supabase Configuration
-        const SUPABASE_URL = 'YOUR_SUPABASE_URL';
-        const SUPABASE_KEY = 'YOUR_SUPABASE_ANON_KEY';
+        const SUPABASE_URL = 'https://hqxrvwaeakngsxwcocvh.supabase.co';
+        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhxeHJ2d2FlYWtuZ3N4d2NvY3ZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjIwMDc3ODksImV4cCI6MjA3NzU4Mzc4OX0.mMpXFrXSyDhcIL4PROuRFNZFM0M9H54NLUPsmYOjjm0';
         const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
         // Modal Functions
@@ -1059,52 +1059,6 @@
             setInterval(displaySimulatedAQI, 300000);
         });
 
-        // Database Setup Instructions (Console Log)
-        console.log(`
-==============================================
-SUPABASE SETUP INSTRUCTIONS
-==============================================
-
-1. Create a Supabase account at https://supabase.com
-2. Create a new project
-3. Go to SQL Editor and run this query:
-
-CREATE TABLE pickup_requests (
-    id BIGSERIAL PRIMARY KEY,
-    name TEXT NOT NULL,
-    email TEXT NOT NULL,
-    phone TEXT NOT NULL,
-    address TEXT NOT NULL,
-    ewaste_type TEXT NOT NULL,
-    pickup_date DATE NOT NULL,
-    time_slot TEXT NOT NULL,
-    status TEXT DEFAULT 'pending',
-    created_at TIMESTAMPTZ DEFAULT NOW()
-);
-
--- Enable Row Level Security
-ALTER TABLE pickup_requests ENABLE ROW LEVEL SECURITY;
-
--- Create policy to allow inserts
-CREATE POLICY "Allow public inserts" ON pickup_requests
-    FOR INSERT WITH CHECK (true);
-
--- Create policy to allow public reads
-CREATE POLICY "Allow public reads" ON pickup_requests
-    FOR SELECT USING (true);
-
-4. Get your project URL and anon key from Settings > API
-5. Replace SUPABASE_URL and SUPABASE_KEY in the code above
-
-==============================================
-OPENWEATHER API SETUP (for real AQI data)
-==============================================
-
-1. Sign up at https://openweathermap.org/api
-2. Get your free API key
-3. Replace YOUR_OPENWEATHER_API_KEY in the code
-4. The app will automatically fetch real AQI data
-
-Note: Currently using simulated AQI data for demo
-==============================================
-        `);
+ </script>
+</body>
+</html>
